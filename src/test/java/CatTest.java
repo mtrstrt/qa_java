@@ -23,12 +23,21 @@ public class CatTest {
     }
 
     @Test
-    public void TestGetFood() throws Exception {
+    public void TestGetFoodReturnsExpectedList() throws Exception {
         Cat cat = new Cat(feline);
         List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
         Mockito.when(feline.eatMeat()).thenReturn(expectedFood);
 
         assertEquals(expectedFood, cat.getFood());
+    }
+
+    @Test
+    public void TestGetFoodCallsEatMeatOnce() throws Exception {
+        Cat cat = new Cat(feline);
+        List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
+        Mockito.when(feline.eatMeat()).thenReturn(expectedFood);
+        cat.getFood(); // вызываем, но не проверяем результат
+
         Mockito.verify(feline, Mockito.times(1)).eatMeat();
     }
 }
